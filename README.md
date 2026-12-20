@@ -7,7 +7,7 @@ Choose **Code → Download ZIP** on GitHub and extract the archive, or clone the
 ![Guardrail scenario rendered by the desktop simulator](source/qa/incident-preview.png)
 
 ## 1. Theme and problem
-**Official theme** : Emergency Care that Saves Crash Victims
+**Official theme** — Emergency Care that Saves Crash Victims
 
 **Road safety focus — post-crash response on mountain roads.** A vehicle can leave a blind hairpin out of sight of passing drivers. If occupants cannot call for help, a control room needs a way to identify a likely incident and narrow the search without treating every photo stop or lost signal as a crash.
 
@@ -166,7 +166,12 @@ Radio shadow increased maximum desk delay to 7.64 s. A silent vehicle without su
 ## 7. Demo and pitch links
 The interactive demo is built into the [application](PRAAN-Mesh.jar). Use the walkthrough in section 2. 
 
-**Demo video** ______________________________
+- [Watch the demo video](https://drive.google.com/file/d/1g7mVmABDkSroR2H-K3uAl5TVeBcFq570/view?usp=sharing)
+- [View the pitch deck](https://drive.google.com/file/d/1EjSaCGwMiztG6NJAzMkyAmGtnguYxBbt/view?usp=sharing)
 
-**Pitch deck** ______________________________
+## 8. Team members
 
+- Jonathan Christopher R
+- Pradyun K M
+- Philip Godfrey R J
+- Seku mohamed hanifa A
