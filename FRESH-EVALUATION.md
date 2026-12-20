@@ -44,9 +44,9 @@ Of 320 contact trips, 317 had a speed range of at least 6 m/s. None had two samp
 
 ## Evidence
 
-- [Familiar-generator scores](source/qa/fresh/sibling/scores.csv) and [MuJoCo scores](source/qa/fresh/physics/scores.csv)
+- [Familiar-generator scores](source/qa/recheck/sibling/scores.csv) and [MuJoCo scores](source/qa/fresh/physics/scores.csv)
 - [Scoring harness](source/qa/fresh_check.py) and [physics model](source/qa/physics_trips.py)
-- [App regressions](source/qa/fresh/regression.txt), [exit counters](source/qa/fresh/ExitCheck.txt) and [position controls](source/qa/fresh/PositionCheck.txt)
+- [App regressions](source/qa/recheck/regression.txt), [exit counters](source/qa/recheck/ExitCheck.txt) and [position controls](source/qa/recheck/PositionCheck.txt)
 
 The sibling and physics generation commands require the old JAR to protect original evidence. Use the recheck commands above with the current build.
 

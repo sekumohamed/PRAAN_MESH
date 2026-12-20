@@ -34,4 +34,4 @@ For automated image checks run the following command after building.
 
 The renderer writes example frames to qa. The preview uses the same Java rendering routines as the desktop application. Running Render with space-separated zero-based scene indices emits 1440x900 BGR frames on stdout for encoding at 20 fps. This is a rendered preview, with no recorded operating-system window or sound.
 
-The included test-results.txt reports all ten expected-outcome checks, including deliberate misses, real loopback UDP transport, packet integrity, two-hop acknowledgement, UI handler actions, persistence of session traces and offscreen drawing. It does not test the Windows launcher, a live display, actual radio propagation or road safety effectiveness.
+The [shared regression report](qa/recheck/regression.txt) covers eleven scenarios, including deliberate misses, real loopback UDP transport, packet integrity, two-hop acknowledgement, UI handler actions, persistence of session traces and offscreen drawing. It does not test the Windows launcher, a live display, actual radio propagation or road safety effectiveness.

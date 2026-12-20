@@ -1,1 +1,0 @@
-PASS: scaled mouse clicks, 11 m / 5 m, two cases, four ACKs, log, CSV, replay, cancel and reset

@@ -19,7 +19,7 @@ The 32 readings come from the held-out physics sample. T00000 contacts the barri
 | [MuJoCo B](mujoco-b-sensors.csv) | 800 | 12,800 | [Labels](mujoco-b-labels.csv) |
 | [MuJoCo held-out sample](mujoco-holdout-sensors.csv) | 6,400 | 102,400 | [Labels](mujoco-holdout-labels.csv) |
 
-The six datasets contain 16,240 trips. Separately, the [121 scripted runs](../source/qa/holdout8/regression.txt) exercise the desktop simulator. Use the [benchmark verifier](../verify_replay.py) for the 6,400-trip replay. For large CSVs, download the repository or use GitHub's raw file view.
+The six datasets contain 16,240 trips. Separately, the [121 scripted runs](../source/qa/recheck/regression.txt) exercise the desktop simulator. Use the [benchmark verifier](../verify_replay.py) for the 6,400-trip replay. For large CSVs, download the repository or use GitHub's raw file view.
 
 ## Provenance
 

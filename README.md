@@ -155,7 +155,7 @@ All six datasets and their labels are in `sample-data/`. To regenerate the addit
 
 | Test | Observed result |
 |---|---|
-| [Interactive engine suite](source/qa/holdout8/regression.txt) | 121/121 runs completed. 77/77 scripted incidents detected, 0/77 false alerts. Worst detection time 2.82 s. |
+| [Interactive engine suite](source/qa/recheck/regression.txt) | 121/121 runs completed. 77/77 scripted incidents detected, 0/77 false alerts. Worst detection time 2.82 s. |
 | Normal simulated communication | 2,591/2,591 packets delivered. Maximum alert-to-desk delay 460 ms. 88/88 duplicate challenges blocked. |
 | [Held-out 1 Hz replay](source/qa/holdout8.txt) | 2,520/2,560 contacts flagged within 3 s (98.44%). No false alerts in 3,840 controls. |
 | Very low rotation, peak gyro magnitude below 12°/s | 309/320 flagged within 3 s (96.56%). Eleven missed. Maximum delay among detections 2.00 s. |

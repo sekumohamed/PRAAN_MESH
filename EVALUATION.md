@@ -2,7 +2,7 @@
 
 These results apply to the built-in scripts only. The [separate external replay](EXTERNAL-EVALUATION.md) now includes a one-second CSV mode and the original resampling baseline. Do not pool those results with the built-in drives.
 
-Run `Start-PRAAN.cmd --test` on Windows or `java -jar PRAAN-Mesh.jar --test` with a desktop JDK 17 or newer. The tests run without interactive input. The recorded output is in [test-results.txt](test-results.txt).
+Run `Start-PRAAN.cmd --test` on Windows or `java -jar PRAAN-Mesh.jar --test` with a desktop JDK 17 or newer. The tests run without interactive input. The recorded output is in [shared regression report](source/qa/recheck/regression.txt).
 
 ## Scope
 
