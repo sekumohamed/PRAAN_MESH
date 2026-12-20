@@ -1,0 +1,14 @@
+NORMAL TP FN FP TN repeats 0 0 0 280 0 sensitivity - FPR 0.0
+development TP FN FP TN repeats 520 0 0 800 0 sensitivity 100.0 FPR 0.0
+total TP FN FP TN repeats 1040 0 0 1600 0 sensitivity 100.0 FPR 0.0
+HARD_BRAKING TP FN FP TN repeats 0 0 0 440 0 sensitivity - FPR 0.0
+POTHOLE TP FN FP TN repeats 0 0 0 440 0 sensitivity - FPR 0.0
+SHARP_TURN TP FN FP TN repeats 0 0 0 440 0 sensitivity - FPR 0.0
+MINOR_ACCIDENT TP FN FP TN repeats 360 0 0 0 0 sensitivity 100.0 FPR -
+MAJOR_ACCIDENT TP FN FP TN repeats 360 0 0 0 0 sensitivity 100.0 FPR -
+ROLLOVER TP FN FP TN repeats 320 0 0 0 0 sensitivity 100.0 FPR -
+reserved TP FN FP TN repeats 520 0 0 800 0 sensitivity 100.0 FPR 0.0
+development within 3s 520 / 520 100.00%
+reserved within 3s 520 / 520 100.00%
+total within 3s 1040 / 1040 100.00%
+Onset to alert seconds min/median/max 3 3 3 within 3s 1040

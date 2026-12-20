@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+# Sensor and label checksums depend on the original bytes.
+*.csv -text
+*.jar binary
+*.png binary
+*.ttf binary

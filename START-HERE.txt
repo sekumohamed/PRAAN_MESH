@@ -1,0 +1,149 @@
+PRAAN Mesh   /   Automated hairpin simulator
+Road Safety Hackathon, IIT Madras
+
+RUN THE DEMO
+
+1. Extract the entire ZIP. Leave the JAR beside Start-PRAAN.cmd.
+2. Use a desktop Java runtime, version 17 or newer. Run java -version in
+   a terminal to check. If needed, install a desktop runtime such as
+   Eclipse Temurin 21 with Java added to PATH. Java is not bundled.
+3. On Windows, double-click Start-PRAAN.cmd. On macOS or Linux, open a
+   terminal in this folder and run java -jar PRAAN-Mesh.jar
+
+No browser, physical vehicle, external radio, account or internet service
+is used during playback. The program needs local UDP on 127.0.0.1.
+There is no reason to open inbound network ports to other computers.
+
+WHAT HAPPENS AUTOMATICALLY
+
+The first drive starts on launch. Watch V17 enter gate A, strike the
+outside of the hairpin and stop. The car sends a suspected-impact
+message to H07. The post acknowledges the vehicle and forwards the
+message to the desk. A valid arrival opens a review case. The desk
+acknowledges the post. Acknowledgement confirms packet receipt only.
+
+Click View reports on the Response desk to inspect each case, or open
+a CASE row in Packet log. Save CSV includes the simulated report.
+To repeat the acceptance tests, run Start-PRAAN.cmd --test from a
+terminal. See EVALUATION.md for labels, timing and limitations.
+
+Default playback is 2x with 0.25x slow motion during incident transfers.
+The next drive starts automatically after a short hold at the finish.
+Each drive is independent. Only incident or coverage messages go to the
+desk. The map and vehicle panel also show simulation truth even if the
+link fails. In a two-vehicle drive the instrument panel follows V17.
+The packet log and signal path cover both transmitters.
+
+ELEVEN DRIVES
+
+01  Guardrail impact     Vehicle evidence plus a nearby roadside cue
+02  Viewpoint stop       A planned stop and restart without a case
+03  Parallel vehicles    Separate packets and exit tags for both cars
+04  Radio shadow         Missing telemetry, retry, receipt and recovery
+05  Vehicle rollover     Sustained tilt and a stop without a sharp impact
+06  Emergency braking    Braking and restarting without an impact alert
+07  Two impacts          Two vehicles, two independent desk cases
+08  Silent departure     H07 detects off-road motion during radio loss
+09  Packet corruption    Reject a damaged frame, retry and suppress a repeat
+10  Normal passage       Clean entry and exit
+11  Same-lane overtake   V42 follows V17 through the bend and passes
+                         on the exit straight of a closed course.
+
+TAGS READ shows successful exit tag reads divided by vehicles that
+have exited. Drive 03 normally finishes at 2/2. To demonstrate a missed
+tag, open Drive setup and turn on Simulate missed V42 exit tag, then
+Apply and restart. This setting only affects drive 03 in this session.
+
+In drive 11, V17 starts at 20 m and targets 36 km/h. V42 starts at
+gate A and targets 60 km/h. Its speed is limited while following.
+Try lowering V42 to 36 km/h before the bend to prevent the pass.
+The simulation uses a vacant second lane with no opposing traffic.
+If the cars are alongside when speeds change, they stay in separate
+lanes until there is room to merge or they exit. These scripted
+distances are illustrative and are not guidance for real driving.
+
+OPTIONAL CONTROLS
+
+Scenarios > Replay 1 Hz CSV runs a separate offline review of one-second
+sensor readings. Choose source/qa/holdout8/physics/sensors.csv for the
+included benchmark. If installed, external.csv is preselected instead.
+Input must be a plain unquoted CSV with timestamp (yyyy-MM-dd HH:mm:ss),
+vehicle_id, speed (km/h), tilt_angle (degrees), gyro_x, gyro_y and gyro_z
+in the example dataset's units. Use one row per second per vehicle in
+time order. Gaps reset evidence. This review does not dispatch an alert.
+From a terminal, java -jar PRAAN-Mesh.jar --replay-1hz source/qa/holdout8/physics/sensors.csv
+prints review alerts. See README.md for results and limits.
+
+Hover over playback controls for shortcuts and explanations. Replay
+drive restarts the current scenario. Back to monitor returns to the
+previous playback state. The Windows launcher also checks JAVA_HOME
+and PyCharm installations under Program Files if Java is missing on PATH.
+
+V           Toggle live speed controls and signal activity
+P           Open Drive setup for starting positions and cruising speeds
+F or F11    Toggle full screen
+Space       Pause or resume the monitor
+Left/right  Previous or next drive
+R           Restart the current drive
+S           Choose a drive
+L           Inspect the packet log. Use Older/Newer or the mouse wheel
+Esc         Back to monitor or exit full screen
+
+During playback, click Live speed. Drag either car's slider or use
+the minus and plus buttons to change its target by 1 km/h. The current
+speed approaches the target gradually. Scripted braking and stops take
+priority. Cars that have exited or entered a terminal incident lock
+their controls. Show signals returns to the event feed.
+Live changes appear in the packet log and CSV. They last for this run.
+Replay starts from the saved setup. Live changes never restart a drive.
+
+In Drive setup, choose Speed to set each car independently.
+Drag for whole km/h or use + and - for 0.1 km/h steps. Reset speeds
+restores 50.4 km/h without changing positions. Parallel vehicles and
+Normal passage and Same-lane overtake allow 36-60 km/h. Other drives
+allow 42-54 km/h. Drive 11 resets to its two distinct target speeds.
+Slower through drives can take longer. The playback rate is separate.
+Apply and restart saves both tabs for this drive until the app closes.
+
+In Position, drag each car's slider or use + and - for one-metre
+adjustments. Apply and restart starts a fresh run. Cancel keeps the
+current run. To restore the original start, choose Reset positions
+and then Apply and restart. Settings last until the app closes.
+Parallel vehicles and Normal passage allow 0-100 m, Viewpoint stop
+allows 0-10 m, and drive 11 keeps V17 at 20-30 m and V42 at 0-10 m.
+Other drives allow 0-20 m. Starting farther along changes event locations
+and can affect signal strength and roadside evidence.
+
+The monitor freezes while you inspect the other tabs. The Auto switch
+controls progression between drives. Selecting a different playback
+speed disables automatic slow motion until you choose 2x again.
+Save CSV writes a snapshot of the latest run of each drive visited in
+this session, including the active drive. Starting another run of the
+same drive replaces its earlier trace in that snapshot. Closing the app
+clears memory. Only save synthetic examples.
+
+JUDGE DEMO
+
+For a hands-on opening, select Parallel vehicles and click Live speed.
+Slow V17 to 36 km/h and increase V42 to 60 km/h. Watch the gap grow
+while both cars send beacons. Open Packet log to inspect the SPEED
+entries alongside packet timestamps. Press Esc to return.
+
+For a guided demonstration, open Scenarios and click Start 5-drive demo.
+The demo uses the saved setups, selects 2x playback and holds each
+result for four seconds. It stops with Auto off after Silent departure.
+Choosing a different drive or toggling Auto leaves the guided sequence.
+Use the response desk to distinguish delivery from confirmation of
+an incident. Desk delay measures simulated transfer time after sending.
+
+Let drives 1 and 2 play. Then choose drive 4 and 9 for the network
+failure tests. Drive 8 adds a simulated roadside tracker. The desk
+receives a possible departure report and an estimated stop. If neither the
+car nor the post supplies an event, loss of contact is only a reason
+to check coverage. No real emergency action is taken.
+
+This is a simulation with illustrative thresholds and traffic. No
+real road or crash-detection performance can be inferred. The event
+log is synthetic. The source folder includes the build and design
+notes. The Java program was checked offscreen with a desktop Java 21
+runtime. Rehearse with the intended laptop and projector.

@@ -1,0 +1,31 @@
+# Runtime and build output. Keep the tested desktop JAR at the root.
+*.class
+/source/out/
+/source/*.jar
+*.zip
+*.log
+hs_err_pid*
+/source/qa/*.png
+!/source/qa/incident-preview.png
+
+# Local dependencies and machine settings
+/source/qa/physics_lib/
+__pycache__/
+*.py[cod]
+.venv/
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.key
+*.pem
+
+# Original third-party downloads for optional historical comparisons
+/source/qa/external.csv
+/source/qa/external-tree.json
+/source/qa/external-generator.txt
+/source/qa/external-gps.txt
+/source/qa/external-design.txt

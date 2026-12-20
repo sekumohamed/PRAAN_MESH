@@ -1,0 +1,34 @@
+name: Verify PRAAN-Mesh
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      JAVA_TOOL_OPTIONS: -Djava.awt.headless=true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify the downloadable app and recorded benchmark
+        run: |
+          java -jar PRAAN-Mesh.jar --test
+          python verify_replay.py
+      - name: Build and test from source
+        working-directory: source
+        run: |
+          java Build.java
+          java -jar PRAAN-Mesh.jar --test
+          javac -cp PRAAN-Mesh.jar -d out qa/ExitCheck.java qa/PositionCheck.java
+          java -cp PRAAN-Mesh.jar:out ExitCheck
+          java -cp PRAAN-Mesh.jar:out PositionCheck
+          python ../verify_replay.py java PRAAN-Mesh.jar

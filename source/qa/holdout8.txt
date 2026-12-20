@@ -1,0 +1,22 @@
+161D122251C7CDC1472CF529F05B56303147C83D9235232C9AAB194EE3826BE5 range(83715921, 83715929)
+physics labels 17125FD4CF59A70F616588A07D8D671E36DB1C9628EE500D2F42A04DF7C2A9E9 inputs 3B788D786FAB4E52A666BBFAD979AA2F75EEF8029811E608B7C4EF21E9564975
+group on_time late early miss false_alarm quiet extra
+center 1265 0 0 15 0 0 0
+ALL 2520 0 0 40 0 3840 0
+edge 1255 0 0 25 0 0 0
+coast 0 0 0 0 0 1280 0
+brake 0 0 0 0 0 1280 0
+uneven_brake 0 0 0 0 0 1280 0
+Timed sensitivity 98.438% | false alarms 0.000%
+Low rotation 309 320 0.965625 max on time 2.0 Wilson 95% [0.9395037038130347, 0.980699259611059]
+{'id': 'T00075', 'group': 'center', 'onset_s': '6.37', 'first_alert_s': '', 'delay_s': '', 'result': 'miss', 'extra': '0'}
+{'id': 'T00836', 'group': 'center', 'onset_s': '6.995', 'first_alert_s': '', 'delay_s': '', 'result': 'miss', 'extra': '0'}
+{'id': 'T00895', 'group': 'center', 'onset_s': '7.33', 'first_alert_s': '', 'delay_s': '', 'result': 'miss', 'extra': '0'}
+{'id': 'T00928', 'group': 'center', 'onset_s': '8.005', 'first_alert_s': '', 'delay_s': '', 'result': 'miss', 'extra': '0'}
+{'id': 'T02401', 'group': 'center', 'onset_s': '6.425', 'first_alert_s': '', 'delay_s': '', 'result': 'miss', 'extra': '0'}
+{'id': 'T02548', 'group': 'center', 'onset_s': '7.005', 'first_alert_s': '', 'delay_s': '', 'result': 'miss', 'extra': '0'}
+{'id': 'T03282', 'group': 'center', 'onset_s': '8.29', 'first_alert_s': '', 'delay_s': '', 'result': 'miss', 'extra': '0'}
+{'id': 'T04089', 'group': 'center', 'onset_s': '8.075', 'first_alert_s': '', 'delay_s': '', 'result': 'miss', 'extra': '0'}
+{'id': 'T04902', 'group': 'center', 'onset_s': '7.99', 'first_alert_s': '', 'delay_s': '', 'result': 'miss', 'extra': '0'}
+{'id': 'T05116', 'group': 'edge', 'onset_s': '7.76', 'first_alert_s': '', 'delay_s': '', 'result': 'miss', 'extra': '0'}
+{'id': 'T05842', 'group': 'edge', 'onset_s': '6.775', 'first_alert_s': '', 'delay_s': '', 'result': 'miss', 'extra': '0'}

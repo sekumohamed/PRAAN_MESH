@@ -1,0 +1,2 @@
+fresh 35 / 35 within 3s, max on-time delay 1.98 s, false alerts 0 / 480
+newdraw 35 / 35 within 3s, max on-time delay 1.995 s, false alerts 0 / 480

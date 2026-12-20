@@ -1,0 +1,6 @@
+linear
+Counter({('0', False): 1600, ('1', False): 805, ('HARD_BRAKING', 'NONE'): 440, ('POTHOLE', 'NONE'): 440, ('SHARP_TURN', 'NONE'): 440, ('MINOR_ACCIDENT', 'NONE'): 360, ('MAJOR_ACCIDENT', 'NONE'): 360, ('NORMAL', 'NONE'): 280, ('1', True): 235, ('ROLLOVER', 'ROLL'): 235, ('ROLLOVER', 'NONE'): 85})
+tp=235 fn=805 fp=0 tn=1600 sensitivity 22.60% FPR 0.00%
+hold
+Counter({('0', False): 1600, ('1', False): 774, ('HARD_BRAKING', 'NONE'): 440, ('POTHOLE', 'NONE'): 440, ('SHARP_TURN', 'NONE'): 440, ('MINOR_ACCIDENT', 'NONE'): 360, ('MAJOR_ACCIDENT', 'NONE'): 360, ('NORMAL', 'NONE'): 280, ('1', True): 266, ('ROLLOVER', 'ROLL'): 266, ('ROLLOVER', 'NONE'): 54})
+tp=266 fn=774 fp=0 tn=1600 sensitivity 25.58% FPR 0.00%
