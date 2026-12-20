@@ -5,7 +5,7 @@ from collections import defaultdict
 base=Path(__file__).resolve().parent
 mode,java,jar=sys.argv[1:]
 assert mode in ('development','all')
-dataset=base/'external.csv'
+dataset=base.parent.parent/'sample-data/external.csv'
 assert hashlib.sha256(dataset.read_bytes()).hexdigest()=='f24ef6af8827bdd0b503db9f0e362683b132d9fb0705d0152ddb90750b0bab61'
 cols='timestamp vehicle_id speed tilt_angle gyro_x gyro_y gyro_z'.split()
 with tempfile.TemporaryDirectory() as tmp:
@@ -21,7 +21,7 @@ with tempfile.TemporaryDirectory() as tmp:
 events={int(r['row']):r['vehicle_id'] for r in csv.DictReader(result.stdout.splitlines())}
 stats=defaultdict(lambda:[0,0,0,0,0])
 records=[]
-for ep in csv.DictReader((base/'episodes.csv').open()):
+for ep in csv.DictReader((base.parent.parent/'sample-data/episodes.csv').open()):
  start,length=int(ep['start']),int(ep['length'])
  if start>=n:break
  matches=[i for i in range(start,start+length) if i in events]

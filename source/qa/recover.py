@@ -3,13 +3,13 @@ from pathlib import Path
 import csv, hashlib, numpy as np
 from datetime import datetime
 base=Path(__file__).resolve().parent
-raw=base/'external.csv'
+raw=base.parent.parent/'sample-data/external.csv'
 assert hashlib.sha256(raw.read_bytes()).hexdigest()=='f24ef6af8827bdd0b503db9f0e362683b132d9fb0705d0152ddb90750b0bab61'
 rng=np.random.RandomState(42)
 rows=iter(csv.DictReader(raw.open()))
 classes=['NORMAL','HARD_BRAKING','POTHOLE','SHARP_TURN','MINOR_ACCIDENT','MAJOR_ACCIDENT','ROLLOVER']
 index=0
-with (base/'episodes.csv').open('w',newline='') as file:
+with (base.parent.parent/'sample-data/episodes.csv').open('w',newline='') as file:
  out=csv.writer(file,lineterminator='\n')
  out.writerow(['start','length','vehicle','event','label'])
  for vehicle in range(1,9):

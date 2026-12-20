@@ -1,6 +1,6 @@
 from concurrent.futures import ProcessPoolExecutor
 import csv, math
-from fresh_check import evaluate, jar, digest, Path
+from fresh_check import evaluate, jar, digest, Path, data_files
 from physics_trips import trips
 
 seeds = range(83715921,83715929)
@@ -20,7 +20,7 @@ if __name__ == '__main__':
     assert digest(jar)==build
     path=Path('holdout8/physics')
     peaks={}
-    with (path/'sensors.csv').open() as f:
+    with data_files('holdout8','physics')[0].open() as f:
         for row in csv.DictReader(f):
             k=row['vehicle_id']
             peaks[k]=max(peaks.get(k,0),math.hypot(*(float(row['gyro_'+i]) for i in 'xyz')))

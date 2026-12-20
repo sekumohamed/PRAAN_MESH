@@ -65,13 +65,13 @@ distances are illustrative and are not guidance for real driving.
 OPTIONAL CONTROLS
 
 Scenarios > Replay 1 Hz CSV runs a separate offline review of one-second
-sensor readings. Choose source/qa/holdout8/physics/sensors.csv for the
+sensor readings. Choose sample-data/mujoco-holdout-sensors.csv for the
 included benchmark. If installed, external.csv is preselected instead.
 Input must be a plain unquoted CSV with timestamp (yyyy-MM-dd HH:mm:ss),
 vehicle_id, speed (km/h), tilt_angle (degrees), gyro_x, gyro_y and gyro_z
 in the example dataset's units. Use one row per second per vehicle in
 time order. Gaps reset evidence. This review does not dispatch an alert.
-From a terminal, java -jar PRAAN-Mesh.jar --replay-1hz source/qa/holdout8/physics/sensors.csv
+From a terminal, java -jar PRAAN-Mesh.jar --replay-1hz sample-data/mujoco-holdout-sensors.csv
 prints review alerts. See README.md for results and limits.
 
 Hover over playback controls for shortcuts and explanations. Replay

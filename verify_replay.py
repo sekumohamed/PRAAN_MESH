@@ -5,28 +5,28 @@ from datetime import datetime
 from pathlib import Path
 
 root = Path(__file__).resolve().parent
-data = root / "source/qa/holdout8/physics"
+data = root / "sample-data"
 for name, expected in [
-    ("labels.csv", "17125fd4cf59a70f616588a07d8d671e36db1c9628ee500d2f42a04df7c2a9e9"),
-    ("sensors.csv", "3b788d786fab4e52a666bbfad979aa2f75eef8029811e608b7c4ef21e9564975")]:
+    ("mujoco-holdout-labels.csv", "17125fd4cf59a70f616588a07d8d671e36db1c9628ee500d2f42a04df7c2a9e9"),
+    ("mujoco-holdout-sensors.csv", "3b788d786fab4e52a666bbfad979aa2f75eef8029811e608b7c4ef21e9564975")]:
     if hashlib.sha256((data/name).read_bytes()).hexdigest() != expected:
         sys.exit("Input checksum mismatch " + name)
 
 java = sys.argv[1] if len(sys.argv)>1 else "java"
 jar = Path(sys.argv[2]) if len(sys.argv)>2 else root/"PRAAN-Mesh.jar"
 out = subprocess.check_output([java, "-jar", str(jar),
-                               "--replay-1hz", str(data/"sensors.csv")], text=True)
+                               "--replay-1hz", str(data/"mujoco-holdout-sensors.csv")], text=True)
 alerts = defaultdict(list)
 for r in csv.DictReader(io.StringIO(out)):
     alerts[r["vehicle_id"]].append(datetime.fromisoformat(r["timestamp"]))
 start, peaks = {}, defaultdict(float)
-with (data/"sensors.csv").open() as f:
+with (data/"mujoco-holdout-sensors.csv").open() as f:
     for r in csv.DictReader(f):
         k = r["vehicle_id"]
         start.setdefault(k, datetime.fromisoformat(r["timestamp"]))
         peaks[k] = max(peaks[k], math.hypot(*(float(r["gyro_"+a]) for a in "xyz")))
 contacts = hits = low = fast = controls = false = extra = 0
-with (data/"labels.csv").open() as f:
+with (data/"mujoco-holdout-labels.csv").open() as f:
     for r in csv.DictReader(f):
         k = r["id"]
         times = alerts.pop(k, [])

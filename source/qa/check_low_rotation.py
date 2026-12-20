@@ -6,7 +6,8 @@ from pathlib import Path
 root = Path(__file__).resolve().parent
 for sample, folder in [('fresh', 'physics'), ('newdraw', 'new-physics')]:
     peak = {}
-    with (root/sample/'physics/sensors.csv').open() as f:
+    draw = 'a' if sample == 'fresh' else 'b'
+    with (root.parent.parent/'sample-data'/f'mujoco-{draw}-sensors.csv').open() as f:
         for row in csv.DictReader(f):
             key = row['vehicle_id']
             rate = math.hypot(*(float(row['gyro_'+axis]) for axis in 'xyz'))

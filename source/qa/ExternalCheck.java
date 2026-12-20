@@ -30,8 +30,8 @@ class ExternalCheck {
  }
  public static void main(String[] args)throws Exception{
    if(Engine.DT!=20)throw new AssertionError();
-   try(var data=Files.newBufferedReader(Path.of("external.csv"));
-       var labels=Files.newBufferedReader(Path.of("episodes.csv"));
+   try(var data=Files.newBufferedReader(Path.of("../../sample-data/external.csv"));
+       var labels=Files.newBufferedReader(Path.of("../../sample-data/episodes.csv"));
        var out=Files.newBufferedWriter(Path.of("external-predictions.csv"))){
      data.readLine();labels.readLine();
      out.write("episode,vehicle,event,positive,linear,hold\n");

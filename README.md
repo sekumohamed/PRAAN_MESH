@@ -142,10 +142,12 @@ The build creates a second JAR in source. The launcher uses the root copy. See [
 The [GitHub Actions workflow](.github/workflows/verify.yml) checks both JARs on pushes and pull requests. From the root, use `python verify_replay.py java source/PRAAN-Mesh.jar` to test a fresh build against the same benchmark.
 
 ## 5. Data and components
-The desktop demo and 6,400-trip replay include all required data. For optional historical comparisons, obtain the original files from [VehicleAccidentAI at the recorded revision](https://github.com/akhilesh618a/vehicleaccidentai/tree/9a7b0daa1a39d490b178e802872c250cfcbad4da). Save `dataset/vehicle_sensor_dataset.csv` as `source/qa/external.csv` and `simulation/accident_scenarios.py` as `source/qa/external-generator.txt`. Preserve original line endings for checksum verification.
+Browse the [sample data and labels](sample-data/README.md) or try the [two-trip replay](sample-data/example.csv). The desktop demo and 6,400-trip replay include all required data.
+
+All six datasets and their labels are in `sample-data/`. To regenerate the additional VehicleAccidentAI samples, save [the original generator](https://github.com/akhilesh618a/vehicleaccidentai/blob/9a7b0daa1a39d490b178e802872c250cfcbad4da/simulation/accident_scenarios.py) as `source/qa/external-generator.txt`. Preserve original line endings for checksum verification.
 
 - The app generates 11 scripted drives locally. It includes the terrain, fonts and font licences in [assets](source/assets).
-- The [held-out benchmark](source/qa/holdout8/physics) contains 6,400 trips of 16 samples each. The [MuJoCo generator](source/qa/physics_trips.py) records the first chassis-to-wall contact at a 5 ms simulation step, separately from noisy 1 Hz telemetry. Controls cover coasting, braking and braking on uneven ground. Eight new seeds, 83715921–83715928, were used after freezing the detector.
+- The [held-out benchmark](sample-data/mujoco-holdout-sensors.csv) contains 6,400 trips of 16 samples each. The [MuJoCo generator](source/qa/physics_trips.py) records the first chassis-to-wall contact at a 5 ms simulation step, separately from noisy 1 Hz telemetry. Controls cover coasting, braking and braking on uneven ground. Eight new seeds, 83715921–83715928, were used after freezing the detector.
 - [Earlier evaluations](FRESH-EVALUATION.md) cover development samples and [VehicleAccidentAI](EXTERNAL-EVALUATION.md). Some older reports describe earlier builds. Use the results below for this submission.
 - Optional regeneration in a disposable copy uses Python 3.13, NumPy 2.3.5 and MuJoCo 3.3.7. From source/qa run **python holdout8.py java** with the original root JAR. It overwrites the benchmark CSVs. Platform differences may affect physics generation. The supplied CSVs are sufficient for exact replay.
 

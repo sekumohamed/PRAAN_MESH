@@ -26,11 +26,15 @@ def sibling():
             rows=np.column_stack([data[k].round(2 if k in ('speed','tilt_angle') else 3) for k in ('speed','tilt_angle','gyro_x','gyro_y','gyro_z')])
             yield event,onset,rows
 
+def data_files(folder,name):
+    series={'physics':'mujoco','sibling':'vehicle'}[name]
+    draw={'fresh':'a','newdraw':'b','holdout8':'holdout'}[folder]
+    return tuple(root.parent.parent/'sample-data'/f'{series}-{draw}-{kind}.csv' for kind in ('sensors','labels'))
+
 def evaluate(name,generate,folder='fresh'):
     directory=Path(folder)/name
     directory.mkdir(exist_ok=True,parents=True)
-    inputs=directory/'sensors.csv'
-    labels=directory/'labels.csv'
+    inputs,labels=data_files(folder,name)
     with inputs.open('w',newline='') as f,labels.open('w',newline='') as l:
         w=csv.writer(f);y=csv.writer(l)
         w.writerow('timestamp vehicle_id speed tilt_angle gyro_x gyro_y gyro_z'.split())
@@ -76,8 +80,7 @@ if __name__=='__main__':
     if sys.argv[2]=='verify-draw':
         print('JAR',digest(jar))
         for name in ('sibling','physics'):
-            src=Path('newdraw')/name
-            x=score(src/'sensors.csv',src/'labels.csv',Path('recheck')/('new-'+name),jar)
+            x=score(*data_files('newdraw',name),Path('recheck')/('new-'+name),jar)
             assert x[0]>=.95*sum(x[:4]) and x[4]==0 and x[6]==0 and x[2]==0
         sys.exit(0)
     if sys.argv[2]=='newdraw':
@@ -94,8 +97,7 @@ if __name__=='__main__':
         for name,lh,sh in [
             ('sibling','8443132ECEE81B904BEE25B5E3D2DBF6C861B0DDEEFDF4D06B5D997F1A422FB1','9B076BA365C400299CA3570E3996E4392D1BD4EC8B473F61080C7365F9B4C739'),
             ('physics','D85CD17AE08C6ABC93B8956AA53DA65406F8E8E1CB6A4A4A16374ABA1E7EB623','F709DEA69199C073D7E1E0142E4A278211A028A55482A2F35FD60CFFF0C2BBF6')]:
-            src=Path('fresh')/name
-            inputs,labels=src/'sensors.csv',src/'labels.csv'
+            inputs,labels=data_files('fresh',name)
             assert digest(labels)==lh and digest(inputs)==sh
             print(name)
             x=score(inputs,labels,Path('recheck')/name,jar)
