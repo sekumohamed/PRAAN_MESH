@@ -3,6 +3,8 @@
 
 Choose **Code → Download ZIP** on GitHub and extract the archive, or clone the repository. With desktop Java 17+ installed, open **Start-PRAAN.cmd** on Windows or run `java -jar PRAAN-Mesh.jar` on macOS or Linux. Choose **Scenarios → Start 5-drive demo** to follow an incident from the vehicle through roadside post H07 to the control room.
 
+[Explore the proposed hardware prototype](#proposed-hardware-prototype) · [Run the software](#4-setup-and-run)
+
 ![Guardrail scenario rendered by the desktop simulator](source/qa/incident-preview.png)
 
 ## 1. Theme and problem
@@ -29,6 +31,92 @@ Try these comparisons with automatic progression switched off.
 4. **Separate replay test.** A 1 Hz CSV detector uses changes in speed and rotation plus subsequent samples to flag records for review. It does not send desk alerts. Its scores measure sensor review separately from the interactive simulation.
 
 See [engine and protocol notes](source/IMPLEMENTATION.md) and [Java source](source/src). Scenario settings and thresholds are in the source. No trained model, account, API key, hardware or internet connection is needed to run the app.
+
+### Proposed hardware prototype
+
+**Design stage · USB-powered bench test.** The first experiment asks whether a real sensor event can travel from a vehicle node to a roadside receiver and create exactly one review case, even if the first acknowledgement is lost. The current JAR simulates the nodes over loopback. Firmware, a USB bridge and physical measurements remain future work.
+
+#### Architecture
+
+```mermaid
+flowchart LR
+  subgraph Vehicle["Vehicle V17"]
+    IMU["LSM6DSOX motion sensor"] -->|I2C| V["Pico W · event detection"]
+    Dial["Speed dial"] -->|ADC0| V
+  end
+  subgraph Post["Roadside H07"]
+    H["Pico W · validate and queue"] --> LED["Receipt LED"]
+  end
+  V -->|Event over local Wi-Fi| H
+  H -->|Receipt ACK| V
+  H -->|USB serial| B["Proposed laptop bridge"]
+  B -->|Case record| D["Test desk · H07 and evidence"]
+  D -->|Case saved| B
+  B -->|Delivery ACK| H
+```
+
+Use an isolated 2.4 GHz Wi-Fi access point with local client communication enabled. The laptop powers H07 through a USB data cable. V17 has its own USB supply. To test two vehicles, duplicate V17 with a distinct ID such as V42. This first link tests short-range delivery without internet. Mountain coverage and multi-hop routing require separate trials.
+
+#### Parts and wiring
+
+For one vehicle and one post, use two Raspberry Pi Pico W boards with headers, one Adafruit LSM6DSOX breakout, one 10 kΩ linear potentiometer, one red LED, one 1 kΩ resistor, breadboards, jumpers and two micro-USB cables. Use a laptop and a local access point.
+
+![Vehicle IMU and speed dial circuit, plus the H07 acknowledgement LED circuit](docs/bench-wiring.svg)
+
+Read the **physical header pins** with the board component side up and USB at the top. Disconnect USB before wiring. Use the specified breakout and 3.3 V logic. Keep the demonstrator isolated from vehicle power, vehicle wiring and live emergency systems.
+
+| Node | Pico W physical pin | Connect to |
+|---|---|---|
+| V17 | 36 · 3V3 OUT | IMU VIN and one outer terminal of the dial |
+| V17 | 3 · GND | IMU GND |
+| V17 | 6 · GP4 and 7 · GP5 | IMU SDA and SCL respectively, using I2C0 |
+| V17 | 31 · GP26 / ADC0 | Dial centre wiper |
+| V17 | 33 · AGND | Other outer terminal of the dial |
+| H07 | 21 · GP16 | 1 kΩ resistor in series with LED anode |
+| H07 | 23 · GND | LED cathode, usually the shorter lead |
+
+Check the [Pico W pinout](https://datasheets.raspberrypi.com/picow/PicoW-A4-Pinout.pdf), [board datasheet](https://datasheets.raspberrypi.com/picow/pico-w-datasheet.pdf) and [Adafruit breakout pinout](https://learn.adafruit.com/lsm6dsox-and-ism330dhc-6-dof-imu/pinouts) before assembly. Leave the breakout address jumper unchanged and look for `0x6A` on the I²C bus. The dial supplies a **synthetic speed input**. A real vehicle would need an independently validated speed source.
+
+#### Event workflow
+
+```mermaid
+flowchart TD
+  A[Calibrate stationary IMU and read dial] --> B[Sample motion and speed]
+  B --> C{Impact or sustained tilt with supporting evidence?}
+  C -->|No| B
+  C -->|Yes| E[Save event with stable ID]
+  E --> F[Send to H07]
+  F --> G{Receipt ACK?}
+  G -->|Timeout| R[Back off and retry same ID]
+  R --> F
+  G -->|Yes| B
+  F --> H{Valid packet at H07?}
+  H -->|No| X[Log and discard]
+  H -->|Yes| I[Queue once and ACK every valid copy]
+  I --> J[Forward pending records over USB]
+  J --> K{Desk confirms save?}
+  K -->|No| L[Retain until link returns]
+  L --> J
+  K -->|Yes| M[Mark delivered and retain duplicate history]
+```
+
+- **Detection.** Log raw acceleration, rotation, dial speed and timestamps. Compare motion and stillness with the simulator's 20 ms processing cycle. Recalibrate thresholds from labelled bench traces before using them on sensor data.
+- **Delivery.** Reuse the [PM1 field definitions](source/IMPLEMENTATION.md#wire-format) where possible. Add a boot session ID to the vehicle ID and sequence number for deduplication across resets. H07 should flash the LED once per new accepted event. A receipt confirms storage at H07 only. The desk must acknowledge its own save. Bound retries and expose any undelivered records for review.
+- **Location and silence.** H07 identifies the receiving bend. Show the search zone as unknown unless a measured position or independent checkpoint supports it. A missing beacon alone should produce a coverage warning. Testing silent departures requires another sensor, such as a separately validated roadside tracker.
+
+#### First bench tests
+
+| Test | Expected observation |
+|---|---|
+| Power up and rotate the sensor slowly | I²C responds, orientation changes and the dial spans its calibrated range. |
+| Turn the dial to zero with the board stationary | A normal stop produces no case. |
+| Inject a labelled impact trace in test firmware | One H07 receipt and one desk case share the event ID. Record onset, receipt and case times separately. |
+| Drop the first receipt ACK | V17 retries the same event. H07 acknowledges again and the desk shows one case. |
+| Pause the laptop bridge while keeping H07 powered | H07 retains the event and delivers it when the bridge resumes. |
+| Run V17 and V42 together | Each vehicle retains its own event sequence and case history. |
+
+These are proposed acceptance checks. Section 6 reports software results only. Before any field trial, validate sensor mounting, power protection, authenticated communication, outage recovery and location accuracy in a controlled environment.
+
 
 ## 4. Setup and run
 Use a desktop JDK 17 or newer with Java on PATH. Extract all files before launching. Allow local loopback UDP. From the extracted project directory run one command at a time.
