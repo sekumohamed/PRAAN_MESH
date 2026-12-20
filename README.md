@@ -1,5 +1,4 @@
 # PRAAN-Mesh | Hairpin incident reporting
-**Software proof of concept · Card 02 · Offline desktop simulation**
 
 Choose **Code → Download ZIP** on GitHub and extract the archive, or clone the repository. With desktop Java 17+ installed, open **Start-PRAAN.cmd** on Windows or run `java -jar PRAAN-Mesh.jar` on macOS or Linux. Choose **Scenarios → Start 5-drive demo** to follow an incident from the vehicle through roadside post H07 to the control room.
 
@@ -8,7 +7,7 @@ Choose **Code → Download ZIP** on GitHub and extract the archive, or clone the
 ![Guardrail scenario rendered by the desktop simulator](source/qa/incident-preview.png)
 
 ## 1. Theme and problem
-**Official theme** ______________________________
+**Official theme** : Emergency Care that Saves Crash Victims
 
 **Road safety focus — post-crash response on mountain roads.** A vehicle can leave a blind hairpin out of sight of passing drivers. If occupants cannot call for help, a control room needs a way to identify a likely incident and narrow the search without treating every photo stop or lost signal as a crash.
 
